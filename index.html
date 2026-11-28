@@ -1,899 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TpaCAD Groove Generator PRO | Professional CNC Programming for Felder Format-4</title>
-    <meta name="description" content="Generate perfect diagonal groove patterns for your CNC in seconds. Professional tool for Format-4 Felder machines with WoodFlash 3.1.">
-    <meta name="keywords" content="CNC, groove generator, Format-4, Felder, WoodFlash, TpaCAD, diagonal grooves, CNC programming">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #00ff88;
-            --primary-dark: #00cc6f;
-            --secondary: #0099ff;
-            --dark: #0a0e27;
-            --dark-alt: #1a1f3a;
-            --text: #ffffff;
-            --text-dim: #8892b0;
-            --accent: #ff006e;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Work Sans', sans-serif;
-            background: var(--dark);
-            color: var(--text);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-        
-        /* Animated Background */
-        .bg-grid {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(var(--primary) 1px, transparent 1px),
-                linear-gradient(90deg, var(--primary) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.03;
-            z-index: -1;
-            animation: gridMove 20s linear infinite;
-        }
-        
-        @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-        
-        /* Header / Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 50px;
-            background: rgba(10, 14, 39, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
-            z-index: 1000;
-            animation: slideDown 0.6s ease-out;
-        }
-        
-        @keyframes slideDown {
-            from { transform: translateY(-100%); }
-            to { transform: translateY(0); }
-        }
-        
-        nav {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-            position: relative;
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
-        }
-        
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-        
-        .cta-button {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--dark);
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 14px;
-            letter-spacing: 1px;
-            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
-        }
-        
-        .cta-button:hover::before {
-            left: 100%;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.5);
-        }
-        
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 100px 50px 50px;
-            position: relative;
-        }
-        
-        .hero-content {
-            max-width: 1000px;
-            animation: fadeInUp 1s ease-out;
-        }
-        
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .hero h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(40px, 8vw, 80px);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-bottom: 30px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient 3s ease infinite;
-            background-size: 200% 200%;
-        }
-        
-        @keyframes gradient {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        
-        .hero .subtitle {
-            font-size: clamp(18px, 3vw, 24px);
-            color: var(--text-dim);
-            margin-bottom: 50px;
-            font-weight: 300;
-            animation: fadeInUp 1s ease-out 0.2s backwards;
-        }
-        
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease-out 0.4s backwards;
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--dark);
-            padding: 20px 50px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 18px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4);
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-        
-        .btn-primary:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 70px rgba(0, 255, 136, 0.6);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary);
-            padding: 20px 50px;
-            border: 2px solid var(--primary);
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 18px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-        }
-        
-        .btn-secondary:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4);
-        }
-        
-        /* Stats Section */
-        .stats {
-            max-width: 1200px;
-            margin: -50px auto 100px;
-            padding: 0 50px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            animation: fadeInUp 1s ease-out 0.6s backwards;
-        }
-        
-        .stat-card {
-            background: rgba(26, 31, 58, 0.5);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(0, 255, 136, 0.2);
-            border-radius: 20px;
-            padding: 40px 30px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        
-        .stat-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.2);
-        }
-        
-        .stat-number {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 48px;
-            font-weight: 900;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        
-        .stat-label {
-            color: var(--text-dim);
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        
-        /* Features Section */
-        .section {
-            padding: 100px 50px;
-            max-width: 1400px;
-            margin: 0 auto;
-            min-height: 800px;
-        }
-        
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(32px, 5vw, 56px);
-            font-weight: 900;
-            text-align: center;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, var(--text), var(--text-dim));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .section-subtitle {
-            text-align: center;
-            color: var(--text-dim);
-            font-size: 18px;
-            margin-bottom: 60px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 60px;
-        }
-        
-        .feature-card {
-            background: rgba(26, 31, 58, 0.9);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(0, 255, 136, 0.3);
-            border-radius: 20px;
-            padding: 40px;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.3s;
-        }
-        
-        .feature-card:hover::before {
-            transform: scaleX(1);
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.2);
-        }
-        
-        .feature-icon {
-            font-size: 64px;
-            margin-bottom: 20px;
-            display: block;
-            filter: drop-shadow(0 0 10px var(--primary));
-        }
-        
-        .feature-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 15px;
-            color: var(--text);
-        }
-        
-        .feature-description {
-            color: var(--text-dim);
-            line-height: 1.8;
-        }
-        
-        /* Pricing Section */
-        .pricing {
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 153, 255, 0.05));
-            padding: 100px 50px;
-        }
-        
-        .pricing-cards {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-        
-        .pricing-card {
-            background: rgba(26, 31, 58, 0.8);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(0, 255, 136, 0.2);
-            border-radius: 30px;
-            padding: 50px 40px;
-            text-align: center;
-            transition: all 0.3s;
-            position: relative;
-        }
-        
-        .pricing-card.featured {
-            border-color: var(--primary);
-            transform: scale(1.05);
-            box-shadow: 0 30px 80px rgba(0, 255, 136, 0.3);
-        }
-        
-        .pricing-card.featured::before {
-            content: 'BEST VALUE';
-            position: absolute;
-            top: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--dark);
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 1px;
-        }
-        
-        .pricing-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-        }
-        
-        .pricing-card.featured:hover {
-            transform: scale(1.05) translateY(-10px);
-        }
-        
-        .pricing-name {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-        
-        .pricing-price {
-            font-size: 56px;
-            font-weight: 900;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        
-        .pricing-period {
-            color: var(--text-dim);
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
-        
-        .pricing-features {
-            list-style: none;
-            margin-bottom: 40px;
-            text-align: left;
-        }
-        
-        .pricing-features li {
-            padding: 12px 0;
-            border-bottom: 1px solid rgba(136, 146, 176, 0.1);
-            color: var(--text-dim);
-        }
-        
-        .pricing-features li::before {
-            content: '✓';
-            color: var(--primary);
-            font-weight: 900;
-            margin-right: 10px;
-        }
-        
-        /* CTA Section */
-        .cta-section {
-            text-align: center;
-            padding: 100px 50px;
-            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 153, 255, 0.1));
-        }
-        
-        .cta-section h2 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(32px, 5vw, 56px);
-            font-weight: 900;
-            margin-bottom: 30px;
-        }
-        
-        .cta-section p {
-            font-size: 20px;
-            color: var(--text-dim);
-            margin-bottom: 50px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--dark-alt);
-            border-top: 1px solid rgba(0, 255, 136, 0.1);
-            padding: 50px;
-            text-align: center;
-        }
-        
-        footer p {
-            color: var(--text-dim);
-            font-size: 14px;
-        }
-        
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        
-        footer a:hover {
-            text-decoration: underline;
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            header {
-                padding: 15px 20px;
-            }
-            
-            .logo {
-                font-size: 20px;
-            }
-            
-            .nav-links {
-                gap: 15px;
-                font-size: 14px;
-            }
-            
-            .nav-links a {
-                padding: 8px 12px;
-            }
-            
-            .cta-button {
-                padding: 10px 20px;
-                font-size: 12px;
-            }
-            
-            .hero {
-                padding: 120px 20px 50px;
-                min-height: 70vh;
-            }
-            
-            .hero h1 {
-                font-size: 32px;
-                line-height: 1.2;
-            }
-            
-            .hero .subtitle {
-                font-size: 16px;
-            }
-            
-            .hero-buttons {
-                flex-direction: column;
-                width: 100%;
-            }
-            
-            .btn-primary, .btn-secondary {
-                width: 100%;
-                padding: 18px 30px;
-                font-size: 16px;
-            }
-            
-            .stats {
-                padding: 0 20px;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 15px;
-            }
-            
-            .stat-card {
-                padding: 25px 20px;
-            }
-            
-            .stat-number {
-                font-size: 36px;
-            }
-            
-            .section {
-                padding: 50px 20px;
-                min-height: auto;
-            }
-            
-            .section-title {
-                font-size: 28px;
-            }
-            
-            .section-subtitle {
-                font-size: 16px;
-            }
-            
-            .features-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            
-            .feature-card {
-                padding: 30px 25px;
-            }
-            
-            .feature-icon {
-                font-size: 56px;
-            }
-            
-            .feature-title {
-                font-size: 20px;
-            }
-            
-            .feature-description {
-                font-size: 14px;
-            }
-            
-            .pricing-cards {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-            
-            .pricing-card {
-                padding: 40px 30px;
-            }
-            
-            .pricing-card.featured {
-                transform: scale(1);
-            }
-            
-            .pricing-price {
-                font-size: 48px;
-            }
-            
-            .cta-section h2 {
-                font-size: 28px;
-            }
-            
-            .cta-section p {
-                font-size: 16px;
-            }
-        }
-        
-        /* Extra small phones */
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 28px;
-            }
-            
-            .stats {
-                grid-template-columns: 1fr;
-            }
-            
-            .nav-links a:not(.cta-button) {
-                display: none;
-            }
-        }
-        
-        /* Scroll animations */
-        .fade-in {
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 0.6s, transform 0.6s;
-        }
-        
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCN Toolkit — CNC tools for TpaCAD (.tcn)</title>
+<meta name="description" content="Browser tools for TpaCAD .tcn programs: edit and simulate .tcn files, CAM for cabinet doors, decorative grooves, integrated and Gola handles. Built and used in a working furniture shop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='4' fill='%23F4F2EE' stroke='%2316181B' stroke-width='2.5'/%3E%3Cpath d='M7 19 L12 9 L16 16 L21 8' fill='none' stroke='%23C2410C' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F2EE}
+a{color:#16181B}a:hover{color:#B8440A}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+</style>
+<style>html{scroll-behavior:smooth} @media (max-width:640px){h1{font-size:40px !important} h2{font-size:32px !important}}</style>
 </head>
 <body>
-    <div class="bg-grid"></div>
-    
-    <!-- Header -->
-    <header>
-        <nav>
-            <div class="logo">TPACAD</div>
-            <div class="nav-links">
-                <a href="#features">Features</a>
-                <a href="#pricing">Pricing</a>
-                <a href="/generator.html">Try Demo</a>
-                <a href="https://buy.stripe.com/test_bJe5kv8jNfhz89pcxe2Ji00" class="cta-button" target="_blank">Buy Now</a>
-            </div>
-        </nav>
-    </header>
-    
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>CNC GROOVE PROGRAMMING<br>IN SECONDS</h1>
-            <p class="subtitle">Professional diagonal groove generator for Format-4 Felder machines. Stop wasting hours on manual programming.</p>
-            <div class="hero-buttons">
-                <a href="https://buy.stripe.com/test_bJe5kv8jNfhz89pcxe2Ji00" class="btn-primary" target="_blank">Get Started - $199</a>
-                <a href="/generator.html" class="btn-secondary">Try Free Demo</a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Stats -->
-    <div class="stats">
-        <div class="stat-card">
-            <div class="stat-number">15min</div>
-            <div class="stat-label">Saved per Job</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">100%</div>
-            <div class="stat-label">Groove Coverage</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Patterns Available</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">$5k+</div>
-            <div class="stat-label">Annual Savings</div>
-        </div>
-    </div>
-    
-    <!-- Features -->
-    <section class="section" id="features">
-        <h2 class="section-title">Precision Engineering Meets Speed</h2>
-        <p class="section-subtitle">Everything you need to dominate CNC groove programming</p>
-        
-        <div class="features-grid">
-            <div class="feature-card fade-in">
-                <span class="feature-icon">⚡</span>
-                <h3 class="feature-title">Instant Generation</h3>
-                <p class="feature-description">Generate perfect diagonal groove patterns in seconds. No more manual calculations or programming errors.</p>
-            </div>
-            
-            <div class="feature-card fade-in">
-                <span class="feature-icon">🎯</span>
-                <h3 class="feature-title">100% Coverage</h3>
-                <p class="feature-description">Advanced algorithm ensures complete part coverage with optimal groove distribution. Visual preview before export.</p>
-            </div>
-            
-            <div class="feature-card fade-in">
-                <span class="feature-icon">📐</span>
-                <h3 class="feature-title">Any Angle</h3>
-                <p class="feature-description">Support for any groove angle from 0° to 90°. Perfect for complex patterns and custom designs.</p>
-            </div>
-            
-            <div class="feature-card fade-in">
-                <span class="feature-icon">🔄</span>
-                <h3 class="feature-title">Multi-Panel Mode</h3>
-                <p class="feature-description">Optimize material usage by arranging multiple parts on a single panel. Batch generation saves hours.</p>
-            </div>
-            
-            <div class="feature-card fade-in">
-                <span class="feature-icon">💾</span>
-                <h3 class="feature-title">Direct Export</h3>
-                <p class="feature-description">Export ready-to-use .TCN files compatible with WoodFlash 3.1. No conversion needed.</p>
-            </div>
-            
-            <div class="feature-card fade-in">
-                <span class="feature-icon">🛡️</span>
-                <h3 class="feature-title">Zero Errors</h3>
-                <p class="feature-description">Tested algorithm from production environment. Eliminate programming mistakes and material waste.</p>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Pricing -->
-    <section class="pricing" id="pricing">
-        <h2 class="section-title">Simple, Transparent Pricing</h2>
-        <p class="section-subtitle">One-time payment. Lifetime access. No subscriptions.</p>
-        
-        <div class="pricing-cards">
-            <div class="pricing-card">
-                <div class="pricing-name">Free Trial</div>
-                <div class="pricing-price">$0</div>
-                <div class="pricing-period">3 exports</div>
-                <ul class="pricing-features">
-                    <li>Single part generator</li>
-                    <li>Basic preview</li>
-                    <li>3 free exports</li>
-                    <li>No credit card</li>
-                </ul>
-                <a href="/generator.html" class="btn-secondary">Try Now</a>
-            </div>
-            
-            <div class="pricing-card featured">
-                <div class="pricing-name">Pro License</div>
-                <div class="pricing-price">$199</div>
-                <div class="pricing-period">one-time payment</div>
-                <ul class="pricing-features">
-                    <li>Unlimited exports</li>
-                    <li>Multi-panel generator</li>
-                    <li>Visual 2D preview</li>
-                    <li>Lifetime updates</li>
-                    <li>Priority email support</li>
-                    <li>Commercial license</li>
-                    <li>2 device activations</li>
-                    <li>30-day money-back</li>
-                </ul>
-                <a href="https://buy.stripe.com/test_bJe5kv8jNfhz89pcxe2Ji00" class="btn-primary" target="_blank">Buy Now</a>
-            </div>
-            
-            <div class="pricing-card">
-                <div class="pricing-name">What You Save</div>
-                <div class="pricing-price">$5,000+</div>
-                <div class="pricing-period">per year</div>
-                <ul class="pricing-features">
-                    <li>15 min saved per job</li>
-                    <li>×30 jobs/month = 7.5 hours</li>
-                    <li>×12 months = 90 hours/year</li>
-                    <li>At $55/hr = $4,950 saved</li>
-                    <li>ROI in first month</li>
-                    <li>Zero material waste</li>
-                </ul>
-                <a href="https://buy.stripe.com/test_bJe5kv8jNfhz89pcxe2Ji00" class="btn-secondary" target="_blank">Get Started</a>
-            </div>
-        </div>
-    </section>
-    
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <h2>Ready to Transform Your CNC Workflow?</h2>
-        <p>Join professionals who've eliminated manual groove programming forever. 30-day money-back guarantee.</p>
-        <a href="https://buy.stripe.com/test_bJe5kv8jNfhz89pcxe2Ji00" class="btn-primary" target="_blank">Buy TpaCAD Pro - $199</a>
-    </section>
-    
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 TpaCAD Groove Generator PRO. All rights reserved.</p>
-        <p style="margin-top: 10px;">
-            <a href="/EULA.html">License Agreement</a> | 
-            <a href="/cdn-cgi/l/email-protection#74070104041b0600341a11191b00071506005a171b19">Support</a>
-        </p>
-    </footer>
-    
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
-        
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-   
+<div style="font-family: Inter, system-ui, sans-serif; color: #16181B; background: #F4F2EE; line-height: 1.55">
+
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="#16181B" stroke-width="2.5"></rect><path d="M7 19 L12 9 L16 16 L21 8" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"></path></svg>
+TCN Toolkit
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="#tools">Tools</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+</nav>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A3208">For CNC machines running TpaCAD</p>
+<h1 style="margin: 0 0 20px; font-size: 56px; line-height: 1.05; font-weight: 700">Make and fix .tcn programs in minutes, not hours</h1>
+<p style="margin: 0 0 32px; font-size: 19px; color: #3D4147; max-width: 560px">Browser tools for facades, grooves, handles and sheet layouts — written by a furniture maker and used every day on a working shop CNC. No installation: open the file in your browser and go.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#pricing" style="display: inline-block; padding: 14px 26px; background: #C2410C; color: #FFFFFF; border-radius: 8px; font-weight: 600; text-decoration: none">See pricing</a>
+<a href="#free" style="display: inline-block; padding: 14px 26px; border: 2px solid #16181B; color: #16181B; border-radius: 8px; font-weight: 600; text-decoration: none">Free TCN Viewer (soon)</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<svg viewBox="0 0 520 360" style="width: 100%; height: auto; display: block" role="img" aria-label="A sheet with nested facade parts and toolpaths in the TCN Editor">
+<rect x="0" y="0" width="520" height="360" rx="14" fill="#16181B"></rect>
+<rect x="0" y="0" width="520" height="38" rx="14" fill="#23262B"></rect>
+<circle cx="22" cy="19" r="5" fill="#4A4F57"></circle><circle cx="40" cy="19" r="5" fill="#4A4F57"></circle><circle cx="58" cy="19" r="5" fill="#4A4F57"></circle>
+<text x="84" y="24" fill="#AEB4BC" font-size="13" font-family="Inter, sans-serif">kitchen_sheet_03.tcn — Edit</text>
+<rect x="24" y="58" width="472" height="278" fill="#22262C" stroke="#4A4F57"></rect>
+<rect x="40" y="74" width="140" height="120" rx="6" fill="none" stroke="#E8E4DC" stroke-width="2"></rect>
+<rect x="56" y="90" width="108" height="88" rx="4" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"></rect>
+<rect x="196" y="74" width="140" height="120" rx="6" fill="none" stroke="#E8E4DC" stroke-width="2"></rect>
+<rect x="212" y="90" width="108" height="88" rx="4" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"></rect>
+<rect x="352" y="74" width="128" height="246" rx="6" fill="none" stroke="#E8E4DC" stroke-width="2"></rect>
+<path d="M368 96 L464 96 M368 120 L464 120 M368 144 L464 144 M368 168 L464 168" stroke="#7FB2E5" stroke-width="2"></path>
+<rect x="40" y="210" width="296" height="110" rx="6" fill="none" stroke="#FFFFFF" stroke-width="3"></rect>
+<path d="M60 230 L120 300 M100 230 L160 300 M140 230 L200 300 M180 230 L240 300 M220 230 L280 300 M260 230 L316 296" stroke="#C2410C" stroke-width="2"></path>
+<circle cx="336" cy="210" r="7" fill="#FFFFFF"></circle>
+<text x="40" y="352" fill="#AEB4BC" font-size="12" font-family="Inter, sans-serif">Drag a part · rotate 90° · save back to .tcn</text>
+</svg>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E2DED6; border-bottom: 1px solid #E2DED6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+<div><h3 style="margin: 0 0 8px; font-size: 20px">Shop-tested</h3><p style="margin: 0; color: #3D4147">Every tool started as a fix for a real job in a furniture shop and cuts real parts every week.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 20px">Native .tcn out</h3><p style="margin: 0; color: #3D4147">Files open straight in TpaCAD. No post-processor to set up, no CAD subscription.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 20px">Your files stay yours</h3><p style="margin: 0; color: #3D4147">Everything runs on your computer. Nothing is uploaded anywhere.</p></div>
+</div>
+</section>
+
+<section id="tools" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px">
+<h2 style="margin: 0 0 12px; font-size: 40px">The tools</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #3D4147; max-width: 680px">Each tool does one job well. Set the sizes, check the preview and the toolpath simulation, save a .tcn.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Edit</p>
+<h3 style="margin: 0 0 10px; font-size: 24px">TCN Editor</h3>
+<p style="margin: 0 0 14px; color: #3D4147">Open any .tcn and fix it without TpaCAD: move, rotate, copy and paste parts between sheets, draw lines, arcs and rectangles, simulate the cut, print the sheet.</p>
+<p style="margin: 0; font-size: 14px; color: #5A5F66">Viewing and simulation are free.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Facades</p>
+<h3 style="margin: 0 0 10px; font-size: 24px">FacadeForge</h3>
+<p style="margin: 0; color: #3D4147">CAM for cabinet doors: raised and arched panels, perimeter profiles, decorative grooves, engraving and contour cut, laid out on the sheet automatically. Also exports DXF and SVG.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Grooves</p>
+<h3 style="margin: 0 0 10px; font-size: 24px">Panel &amp; Groove Generator</h3>
+<p style="margin: 0; color: #3D4147">Decorative groove patterns for wall panels and fronts: angle, step, depth profile, several parts per sheet with auto-layout.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Handles</p>
+<h3 style="margin: 0 0 10px; font-size: 24px">Handle Generators</h3>
+<p style="margin: 0; color: #3D4147">Integrated finger-pull handles on any side, edge or face entry, and parametric Gola profiles. Output as .tcn or G-code.</p>
+</div>
+</div>
+<div style="margin-top: 20px; padding: 24px 28px; border: 1px dashed #B9B3A8; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 12px 32px; color: #3D4147">
+<b style="color: #16181B">Also in the full set:</b>
+<span>TCN Splitter — break big programs into safe parts</span>
+<span>V-carve centreline engraving</span>
+<span>Relief 3D from a picture or STL</span>
+<span>Furniture Slicer — 3D model to flat parts</span>
+</div>
+</section>
+
+<section id="how" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px">
+<h2 style="margin: 0 0 32px; font-size: 40px">How it works</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+<div><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #C2410C">1</p><h3 style="margin: 0 0 6px; font-size: 20px">Open the tool</h3><p style="margin: 0; color: #3D4147">One HTML file. Double-click it and it opens in Chrome, Edge or Firefox.</p></div>
+<div><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #C2410C">2</p><h3 style="margin: 0 0 6px; font-size: 20px">Set your machine</h3><p style="margin: 0; color: #3D4147">Enter your tool numbers, cutter sizes and sheet size once. The tool remembers them.</p></div>
+<div><p style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #C2410C">3</p><h3 style="margin: 0 0 6px; font-size: 20px">Save the .tcn</h3><p style="margin: 0; color: #3D4147">Check the simulation, save, open in TpaCAD and run it — the first time dry, as always.</p></div>
+</div>
+</section>
+
+<section id="pricing" style="background: #16181B; color: #F4F2EE">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
+<h2 style="margin: 0 0 12px; font-size: 40px; color: #FFFFFF">Pricing</h2>
+<p style="margin: 0 0 40px; font-size: 18px; color: #C9CDD2">One-time payment. A licence covers one shop and up to two computers. Updates included for 12 months.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div id="free" style="border: 1px solid #3A3E45; border-radius: 12px; padding: 28px">
+<h3 style="margin: 0 0 4px; font-size: 22px; color: #FFFFFF">TCN Viewer</h3>
+<p style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">Free</p>
+<p style="margin: 0 0 24px; color: #C9CDD2">Open, measure and simulate any .tcn file.</p>
+<span style="display: block; text-align: center; padding: 12px; border: 1px dashed #6B7078; color: #C9CDD2; border-radius: 8px; font-weight: 600">Coming soon</span>
+</div>
+<div style="border: 1px solid #3A3E45; border-radius: 12px; padding: 28px">
+<h3 style="margin: 0 0 4px; font-size: 22px; color: #FFFFFF">Single tool</h3>
+<p style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">$49–149</p>
+<p style="margin: 0 0 24px; color: #C9CDD2">TCN Editor $49 · Handle Generators $79 · FacadeForge $149 · Panel &amp; Groove Generator $149</p>
+<span style="display: flex; flex-wrap: wrap; gap: 8px"><a href="https://nemotsart.gumroad.com/l/tcn-editor" style="flex: 1 1 45%; text-align: center; padding: 10px; border: 1px solid #F4F2EE; color: #F4F2EE; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px">TCN Editor</a><a href="https://nemotsart.gumroad.com/l/handle-generators" style="flex: 1 1 45%; text-align: center; padding: 10px; border: 1px solid #F4F2EE; color: #F4F2EE; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px">Handles</a><a href="https://nemotsart.gumroad.com/l/facadeforge" style="flex: 1 1 45%; text-align: center; padding: 10px; border: 1px solid #F4F2EE; color: #F4F2EE; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px">FacadeForge</a><a href="https://nemotsart.gumroad.com/l/panel-groove-generator" style="flex: 1 1 45%; text-align: center; padding: 10px; border: 1px solid #F4F2EE; color: #F4F2EE; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 14px">Panel &amp; Groove</a></span>
+</div>
+<div style="border: 2px solid #C2410C; border-radius: 12px; padding: 28px; background: #1F2227">
+<h3 style="margin: 0 0 4px; font-size: 22px; color: #FFFFFF">Full toolkit</h3>
+<p style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; color: #FFFFFF">$299</p>
+<p style="margin: 0 0 24px; color: #C9CDD2">All tools, including Splitter, V-carve, Relief 3D and Slicer.</p>
+<a href="https://nemotsart.gumroad.com/l/tcn-toolkit" style="display: block; text-align: center; padding: 12px; background: #C2410C; color: #FFFFFF; border-radius: 8px; font-weight: 600; text-decoration: none">Buy the toolkit</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="max-width: 900px; margin: 0 auto; padding: 80px 24px">
+<h2 style="margin: 0 0 32px; font-size: 40px">Questions</h2>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div><h3 style="margin: 0 0 6px; font-size: 19px">Which machines does it work with?</h3><p style="margin: 0; color: #3D4147">Machines programmed through TpaCAD and its .tcn format — for example Felder Format-4 models that use TpaCAD, Vitap and other TPA-controlled CNCs. Newer Felder machines on F4Integrate use a different format.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 19px">Is it safe to run on my machine?</h3><p style="margin: 0; color: #3D4147">Every tool shows the toolpath before you save. Tool numbers and depths come from your own settings. As with any new program, run the first one dry or above the sheet.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 19px">Do I need internet?</h3><p style="margin: 0; color: #3D4147">No installation and no account. The 3D preview in some tools loads its library from the internet; everything else works offline.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 19px">What languages?</h3><p style="margin: 0; color: #3D4147">English and Russian.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 19px">Can I try before buying?</h3><p style="margin: 0; color: #3D4147">Yes: the TCN Viewer is free. Write to us for a trial of any paid tool.</p></div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #E2DED6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; color: #5A5F66; font-size: 14px">
+<span>TCN Toolkit · made in a working furniture shop</span>
+<span>Contact: <a href="mailto:nemotsart@gmail.com">nemotsart@gmail.com</a> · <a href="license.html">Licence</a></span>
+<span>TpaCAD is a trademark of TPA S.r.l. This toolkit is independent and not affiliated with TPA or Felder Group.</span>
+</div>
+</footer>
+</div>
+
+</body>
+</html>
