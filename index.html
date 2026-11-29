@@ -11,6 +11,7 @@
 <style>
 body{margin:0;background:#F4F2EE}
 a{color:#16181B}a:hover{color:#B8440A}
+.topnav a{color:#F4F2EE;text-decoration:none}.topnav a:hover{color:#F28A4B}
 h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 </style>
 <style>html{scroll-behavior:smooth} @media (max-width:640px){h1{font-size:40px !important} h2{font-size:32px !important}}</style>
@@ -18,15 +19,15 @@ h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #16181B; background: #F4F2EE; line-height: 1.55">
 
-<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<div style="background: #16181B"><header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; color: #F4F2EE; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
 <div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="#16181B" stroke-width="2.5"></rect><path d="M7 19 L12 9 L16 16 L21 8" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"></path></svg>
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="#F4F2EE" stroke-width="2.5"></rect><path d="M7 19 L12 9 L16 16 L21 8" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round"></path></svg>
 TCN Toolkit
 </div>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
 <a href="#tools">Tools</a><a href="#textures">Textures</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
 </nav>
-</header>
+</header></div>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0">
@@ -39,23 +40,11 @@ TCN Toolkit
 </div>
 </div>
 <div style="flex: 1 1 460px; min-width: 0">
-<svg viewBox="0 0 520 360" style="width: 100%; height: auto; display: block" role="img" aria-label="A sheet with nested facade parts and toolpaths in the TCN Editor">
-<rect x="0" y="0" width="520" height="360" rx="14" fill="#16181B"></rect>
-<rect x="0" y="0" width="520" height="38" rx="14" fill="#23262B"></rect>
-<circle cx="22" cy="19" r="5" fill="#4A4F57"></circle><circle cx="40" cy="19" r="5" fill="#4A4F57"></circle><circle cx="58" cy="19" r="5" fill="#4A4F57"></circle>
-<text x="84" y="24" fill="#AEB4BC" font-size="13" font-family="Inter, sans-serif">kitchen_sheet_03.tcn — Edit</text>
-<rect x="24" y="58" width="472" height="278" fill="#22262C" stroke="#4A4F57"></rect>
-<rect x="40" y="74" width="140" height="120" rx="6" fill="none" stroke="#E8E4DC" stroke-width="2"></rect>
-<rect x="56" y="90" width="108" height="88" rx="4" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"></rect>
-<rect x="196" y="74" width="140" height="120" rx="6" fill="none" stroke="#E8E4DC" stroke-width="2"></rect>
-<rect x="212" y="90" width="108" height="88" rx="4" fill="none" stroke="#C2410C" stroke-width="2" stroke-dasharray="6 4"></rect>
-<rect x="352" y="74" width="128" height="246" rx="6" fill="none" stroke="#E8E4DC" stroke-width="2"></rect>
-<path d="M368 96 L464 96 M368 120 L464 120 M368 144 L464 144 M368 168 L464 168" stroke="#7FB2E5" stroke-width="2"></path>
-<rect x="40" y="210" width="296" height="110" rx="6" fill="none" stroke="#FFFFFF" stroke-width="3"></rect>
-<path d="M60 230 L120 300 M100 230 L160 300 M140 230 L200 300 M180 230 L240 300 M220 230 L280 300 M260 230 L316 296" stroke="#C2410C" stroke-width="2"></path>
-<circle cx="336" cy="210" r="7" fill="#FFFFFF"></circle>
-<text x="40" y="352" fill="#AEB4BC" font-size="12" font-family="Inter, sans-serif">Drag a part · rotate 90° · save back to .tcn</text>
-</svg>
+<figure style="margin: 0; background: #16181B; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 40px rgba(22,24,27,0.25)">
+<div style="height: 30px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #23262B"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4F57"></span><span style="margin-left: 8px; color: #AEB4BC; font-size: 12px">FacadeForge</span></div>
+<img src="img/hero_facadeforge.jpg" alt="FacadeForge: a raised-panel cabinet door in 3D with its operations list, ready to save as .tcn" style="display: block; width: 100%; height: auto">
+<figcaption style="padding: 8px 14px; color: #AEB4BC; font-size: 12px">A real screen: raised-panel door, 8 operations, one .tcn</figcaption>
+</figure>
 </div>
 </section>
 
@@ -71,32 +60,32 @@ TCN Toolkit
 <h2 style="margin: 0 0 12px; font-size: 40px">The tools</h2>
 <p style="margin: 0 0 40px; font-size: 18px; color: #3D4147; max-width: 680px">Each tool does one job well. Set the sizes, check the preview and the toolpath simulation, save a .tcn.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column"><img src="img/tool_tcn_editor.jpg" alt="TCN Editor with a .tcn program open: toolpaths, dimensions and part list" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16181B"><div style="padding: 24px 28px 28px">
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Edit</p>
 <h3 style="margin: 0 0 10px; font-size: 24px">TCN Editor</h3>
 <p style="margin: 0; color: #3D4147">Open any .tcn and fix it without TpaCAD: move, rotate, copy and paste parts between sheets, draw lines, arcs and rectangles, simulate the cut, print the sheet.</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column"><img src="img/tool_facadeforge.jpg" alt="FacadeForge: 3D preview of a raised-panel cabinet door with its operations" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16181B"><div style="padding: 24px 28px 28px">
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Facades</p>
 <h3 style="margin: 0 0 10px; font-size: 24px">FacadeForge</h3>
 <p style="margin: 0; color: #3D4147">CAM for cabinet doors: raised and arched panels, perimeter profiles, decorative grooves, engraving and contour cut, laid out on the sheet automatically. Also exports DXF and SVG.</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column"><img src="img/tool_panel.jpg" alt="Panel Generator toolpath preview next to the textured panel it produces" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16181B"><div style="padding: 24px 28px 28px">
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Grooves</p>
 <h3 style="margin: 0 0 10px; font-size: 24px">Panel &amp; Groove Generator</h3>
 <p style="margin: 0; color: #3D4147">Decorative grooves and textures for wall panels and fronts: depth profiles, wave, stone, weave and wood grain with knots. Several parts per sheet with auto-layout.</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column"><img src="img/tool_handles.jpg" alt="Integrated Handle Generator: 3D preview of a front with a routed finger-pull" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16181B"><div style="padding: 24px 28px 28px">
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">Handles</p>
 <h3 style="margin: 0 0 10px; font-size: 24px">Handle Generators</h3>
 <p style="margin: 0; color: #3D4147">Integrated finger-pull handles on any side, edge or face entry, and parametric Gola profiles. Output as .tcn or G-code.</p>
-</div>
-<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; padding: 28px">
+</div></div>
+<div style="background: #FFFFFF; border: 1px solid #E2DED6; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column"><img src="img/tool_artcam.jpg" alt="ArtCAM toolpath simulation and the finished engraved sign cut on a Format4" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16181B"><div style="padding: 24px 28px 28px">
 <p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #8A3208; text-transform: uppercase; letter-spacing: 0.06em">ArtCAM</p>
 <h3 style="margin: 0 0 10px; font-size: 24px">ArtCAM post for Format4</h3>
 <p style="margin: 0 0 14px; color: #3D4147">ArtCAM has no post for Felder Format4. This one saves your ArtCAM toolpaths straight to .tcn, with tool changes and true arcs. Tested with ArtCAM 2018.</p>
 <a href="https://nemotsart.gumroad.com/l/artcam-format4-post" style="font-weight: 600; color: #8A3208">$29 · Buy</a>
-</div>
+</div></div>
 </div>
 <div style="margin-top: 20px; padding: 24px 28px; border: 1px dashed #B9B3A8; border-radius: 12px; display: flex; flex-wrap: wrap; gap: 12px 32px; color: #3D4147">
 <b style="color: #16181B">Coming soon:</b>
